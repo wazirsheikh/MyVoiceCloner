@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Hinglish Voice Cloner</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background: #f0f0f0; }
+        h1 { color: #333; }
+        textarea { width: 80%; height: 150px; margin: 20px; padding: 10px; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px; background: #6a1b9a; color: white; border: none; cursor: pointer; }
+        button:hover { background: #4a148c; }
+        audio { margin: 20px; }
+        #status { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>My Personal Hinglish Voice Cloner</h1>
+    <p>Upload your voice sample (15-60 sec clear Hinglish audio)</p>
+    <input type="file" id="voiceSample" accept="audio/*"><br><br>
+    
+    <p>Type Hinglish text (Roman script)</p>
+    <textarea id="textInput" placeholder="Bhai, yeh website bahut mast hai!">Bhai, yeh website bahut mast hai!</textarea><br>
+    
+    <button onclick="cloneAndGenerate()">Generate in My Voice</button>
+    <p id="status">Ready – upload sample and generate</p>
+    <audio id="outputAudio" controls></audio>
+
+    <script>
+        // Yeh Vocloner jaisa behavior simulate karega – real cloning ke liye Vocloner embed kar rahe hain
+        function cloneAndGenerate() {
+            const fileInput = document.getElementById('voiceSample');
+            const text = document.getElementById('textInput').value;
+            const status = document.getElementById('status');
+            const audio = document.getElementById('outputAudio');
+
+            if (!fileInput.files[0]) {
+                status.textContent = "Pehle voice sample upload karo!";
+                return;
+            }
+
+            if (!text.trim()) {
+                status.textContent = "Text likho pehle!";
+                return;
+            }
+
+            status.textContent = "Generating your cloned voice... (Vocloner se)";
+
+            // Simple redirect to Vocloner with instructions (real cloning Vocloner karega)
+            // Better: Open Vocloner in new tab with pre-filled text
+            const voclonerUrl = "https://vocloner.com/hi-en.php";
+            window.open(voclone rUrl, '_blank');
+            status.textContent = "Vocloner khul gaya – wahan sample upload karo aur text paste kar do!";
+            audio.src = "";
+        }
+    </script>
+    <p><small>Personal use ke liye – Vocloner powered (best free Hindi cloning)</small></p>
+</body>
+</html>
